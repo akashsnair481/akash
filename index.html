@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>For my Shuttumani</title>
+<meta name="claude:search" content="A Christmas love website for Gayathri, called Shuttumani. It has a letter that opens with a button and a photo album, set on an evening beach.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* layout: beach-sunset opening, letter, photo album; single evening look */
+:root{color-scheme:dark;--sea:#132a3e;--deep:#0c1c2c;--sun:#ffb367;--rose:#ff8f9c;--foam:#f6efe4;--ink:#2b2430}
+body{background:var(--deep);color:var(--foam);font-family:Lora,Georgia,serif;font-size:17px;line-height:1.7}
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem);text-align:center;background:linear-gradient(#132a3e,#6b3f63 62%,#e9806a 85%,#ffb367)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 clamp(3.4rem,16vw,6rem)/1 Caveat,cursive;margin:.2em 0}
+h2{font:600 2.4rem/1.1 Caveat,cursive;color:var(--sun);margin:0 0 1rem;text-align:center}
+.scene{display:block;width:100%;height:150px;margin-top:1rem}
+section{padding-block:3rem}
+button{font:600 1.05rem Lora,Georgia,serif;background:var(--rose);color:var(--ink);border:0;border-radius:40px;padding:.8rem 1.8rem;cursor:pointer}
+.sky{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;min-height:300px;align-items:center;margin-bottom:1rem}
+.slot{width:96px;height:150px;display:grid;place-items:center;font:600 1.7rem/1.1 Caveat,cursive;color:var(--sun)}
+.slot button{position:relative;width:84px;height:104px;padding:0;border-radius:50% 50% 50% 50%/45% 45% 55% 55%;touch-action:none;cursor:grab;animation:float 3s ease-in-out infinite alternate}
+.slot button::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:40px;background:var(--foam)}
+@keyframes float{from{translate:0 -10px}to{translate:0 10px}}
+@media (prefers-reduced-motion:reduce){.slot button{animation:none}}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.center{text-align:center}
+.letter{background:var(--foam);color:var(--ink);padding:2rem 1.5rem;border-radius:4px;margin-top:1.5rem;box-shadow:0 12px 30px #0006}
+.letter .sign{font:600 1.9rem Caveat,cursive;text-align:right;margin:0}
+.album{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+figure{margin:0;background:var(--foam);color:var(--ink);padding:10px 10px 6px;transform:rotate(-2deg)}
+figure:nth-child(even){transform:rotate(2deg)}
+.photo{aspect-ratio:1;display:grid;place-items:center;background:linear-gradient(#f3b08a,#c96f7e 55%,#2f5d78 56%,#1d3d57);color:#fff;font-size:3rem}
+.photo img{width:100%;height:100%;object-fit:cover}
+figcaption{font:600 1.5rem Caveat,cursive;text-align:center}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <p>Merry Christmas, Gayathri</p>
+  <h1>My Shuttumani</h1>
+  <p>I made this little place only for you.</p>
+ </div>
+ <svg class="scene" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
+  <circle cx="300" cy="80" r="48" fill="#ffd79a"/>
+  <path d="M0 80Q75 68 150 80T300 80T450 80T600 80V150H0Z" fill="#2f5d78"/>
+  <path d="M0 112Q75 98 150 112T300 112T450 112T600 112V150H0Z" fill="#0c1c2c"/>
+ </svg>
+</header>
+<main class="wrap">
+ <section class="center">
+  <h2>A letter for you</h2>
+  <button id="open" aria-expanded="false" aria-controls="letter">Open my letter ❤</button>
+  <article class="letter" id="letter" hidden style="text-align:left">
+   <p>My dearest Shuttumani,</p>
+   <p>You started as my classmate. Now you are the person I think about most.</p>
+   <p>I still remember our couple trip to the beach. I enjoyed it so much. The sea was beautiful, but being there with you was the best part.</p>
+   <p>I love your loyalty. I love how you care for me and how you understand me. You give real value to love. Even with everything from family, you bear it and stay. I see that, and I never take it lightly.</p>
+   <p>And yes, my kuttuuu, I love your naughtiness too.</p>
+   <p>This Christmas I only want to tell you one thing. I really, really love you.</p>
+   <p class="sign">Yours always,<br>Akash ❤</p>
+  </article>
+ </section>
+ <section>
+  <h2>Our photos</h2>
+  <div class="album">
+   <figure><div class="photo">❤</div><figcaption>My Shuttumani</figcaption></figure>
+   <figure><div class="photo">🌊</div><figcaption>Us together</figcaption></figure>
+   <figure><div class="photo">✨</div><figcaption>You and me</figcaption></figure>
+  </div>
+ </section>
+ <section class="center">
+  <h2>Pop a balloon</h2>
+  <p>Drag them around. Tap one to pop it.</p>
+  <div class="sky" id="sky"></div>
+  <button id="again">More balloons 🎈</button>
+ </section>
+ <section class="center"><h2>Akash ❤ Gayathri</h2><p>Happy Christmas 🎄</p></section>
+</main>
+<script>
+const b=document.getElementById('open'),l=document.getElementById('letter');
+b.onclick=()=>{l.hidden=!l.hidden;b.setAttribute('aria-expanded',!l.hidden);b.textContent=l.hidden?'Open my letter ❤':'Close letter'};
+const sky=document.getElementById('sky');
+function fill(){
+ sky.textContent='';
+ ['Gayuuu ❤','Ummaa... 😘','Shuttu ❤','Love you so much 🥰','Your cutie prince 😉'].forEach((text,i)=>{
+  const slot=document.createElement('div'),x=document.createElement('button');
+  slot.className='slot';x.setAttribute('aria-label','Pop balloon '+(i+1));
+  x.style.background=['#ff8f9c','#ffb367','#9fd3c7','#c7a6ff','#ffd66b','#8fc1ff'][i];
+  x.style.animationDelay=-i*.5+'s';
+  let start,moved=false,dx=0,dy=0;
+  x.onpointerdown=e=>{start=[e.clientX-dx,e.clientY-dy];moved=false;x.setPointerCapture(e.pointerId)};
+  x.onpointermove=e=>{if(!start)return;const nx=e.clientX-start[0],ny=e.clientY-start[1];if(Math.hypot(nx-dx,ny-dy)>4)moved=true;if(moved){dx=nx;dy=ny;x.style.transform=`translate(${dx}px,${dy}px)`}};
+  x.onpointerup=x.onpointercancel=()=>{start=null};
+  x.onclick=()=>{if(moved){moved=false;return}slot.textContent=text};
+  slot.append(x);sky.append(slot);
+ });
+}
+document.getElementById('again').onclick=fill;
+fill();
+</script>
